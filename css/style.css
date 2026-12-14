@@ -1,23 +1,34 @@
-/* Dex 151 stylesheet (provided). No need to edit it: everything happens in
-   JavaScript, by adding elements, classes and data-type attributes. */
+/* Pokédex : thème sombre violet et or.
+   Mobile d'abord, puis tablette (600px), puis disposition paysage sur ordinateur (1024px).
+   Espacements sur l'échelle 4, 8, 12, 16, 24, 32, 48. */
 
-/* ---------- Colors ---------- */
+/* ---------- Couleurs (un rôle par couleur) ---------- */
 :root {
-  --primary: #dc0a2d;
-  --dark: #212121;
-  --medium: #666666;
-  --light: #e0e0e0;
-  --background: #efefef;
-  --white: #ffffff;
-  --shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
-  --inner-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.25);
-  --radius: 8px;
+  color-scheme: dark;
 
-  /* Type color: overridden by the data-type attribute (see below). */
-  --type: var(--medium);
+  --bg: #120b1f;            /* fond de page */
+  --surface: #1d1431;       /* cartes et panneaux */
+  --surface-2: #2a1d47;     /* champs, éléments posés sur une surface */
+  --border: #3d2c63;        /* séparateurs décoratifs */
+  --border-strong: #7d69b8; /* contours des champs et des boutons */
+  --text: #f3eefb;          /* texte principal */
+  --muted: #b9aeda;         /* texte secondaire */
+  --primary: #e8b84a;       /* or : action principale et état « dans l'équipe » */
+  --on-primary: #1a1026;    /* texte posé sur l'or */
+  --accent: #a98bff;        /* violet clair : survol et focus */
+  --danger: #ff9b9b;        /* erreur, toujours avec un texte */
+
+  --radius: 12px;
+  --radius-lg: 16px;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+
+  --font-title: "Cinzel", "Poppins", serif;
+  --font-text: "Poppins", system-ui, sans-serif;
+
+  /* Couleur du type : remplacée par l'attribut data-type (voir plus bas). */
+  --type: var(--accent);
 }
 
-/* An element with data-type="water" gets the water color, and so on. */
 [data-type="bug"]      { --type: #a7b723; }
 [data-type="dark"]     { --type: #75574c; }
 [data-type="dragon"]   { --type: #7037ff; }
@@ -37,14 +48,6 @@
 [data-type="steel"]    { --type: #b7b9d0; }
 [data-type="water"]    { --type: #6493eb; }
 
-/* Light types need dark text to keep enough contrast. */
-.type-pill:is([data-type="electric"], [data-type="ice"], [data-type="ground"], [data-type="steel"], [data-type="fairy"]),
-.type-filters button:is([data-type="electric"], [data-type="ice"], [data-type="ground"], [data-type="steel"], [data-type="fairy"]),
-.view-detail:is([data-type="electric"], [data-type="ice"], [data-type="ground"], [data-type="steel"], [data-type="fairy"]) .detail-header,
-.view-detail:is([data-type="electric"], [data-type="ice"], [data-type="ground"], [data-type="steel"], [data-type="fairy"]) .detail-hero .icon-button {
-  color: var(--dark);
-}
-
 /* ---------- Base ---------- */
 *,
 *::before,
@@ -53,11 +56,14 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--background);
-  color: var(--dark);
-  font-family: "Poppins", system-ui, sans-serif;
-  font-size: 12px;
-  line-height: 16px;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, #2f1a5c 0%, transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: var(--font-text);
+  font-size: 14px;
+  line-height: 20px;
 }
 
 img { display: block; max-width: 100%; }
@@ -66,8 +72,8 @@ button { cursor: pointer; }
 [hidden] { display: none !important; }
 
 svg {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   fill: none;
   stroke: currentColor;
   stroke-width: 2.5;
@@ -85,162 +91,179 @@ svg {
   white-space: nowrap;
 }
 
-:focus-visible { outline: 3px solid var(--dark); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
 
-/* Phone-sized app, centered on large screens. */
 .app {
-  max-width: 720px;
+  max-width: 1440px;
   margin: 0 auto;
   min-height: 100vh;
+  padding: 16px;
   display: flex;
   flex-direction: column;
+  gap: 24px;
 }
 
 .view {
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding: 4px;
-  background: var(--primary);
+  gap: 16px;
 }
 
 .panel {
   flex: 1;
-  background: var(--white);
-  border-radius: var(--radius);
-  box-shadow: var(--inner-shadow);
-  padding: 24px 12px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 16px;
 }
 
 .credits {
-  padding: 8px 12px;
-  font-size: 10px;
-  color: var(--medium);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--muted);
   text-align: center;
 }
 .credits a { color: inherit; }
 
-/* ---------- Top bar (list and team) ---------- */
+/* ---------- Barre du haut (liste et équipe) ---------- */
 .topbar {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 12px 12px 16px;
-  color: var(--white);
+  gap: 12px;
 }
 
 .topbar-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 
-.brand { display: flex; align-items: center; gap: 10px; }
-.brand-icon { width: 24px; height: 24px; stroke-width: 2.2; }
-.brand-name { margin: 0; flex: 1; font-size: 24px; line-height: 32px; font-weight: 700; }
+.brand { display: flex; align-items: center; gap: 12px; color: var(--primary); }
+.brand-icon { width: 28px; height: 28px; stroke-width: 2; }
+.brand-name {
+  margin: 0;
+  flex: 1;
+  font-family: var(--font-title);
+  font-size: 28px;
+  line-height: 32px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
 
+/* Le bouton « Équipe 0/6 » : action secondaire, contour or. */
 .chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: 32px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: 16px;
-  background: var(--white);
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid var(--primary);
+  border-radius: 22px;
+  background: transparent;
   color: var(--primary);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
+  white-space: nowrap;
 }
-.chip svg { width: 14px; height: 14px; }
-.chip-static { cursor: default; }
+.chip svg { width: 16px; height: 16px; }
+.chip:hover { background: var(--primary); color: var(--on-primary); }
+.chip-static { cursor: default; border-color: var(--border-strong); color: var(--text); }
+.chip-static:hover { background: transparent; color: var(--text); }
 
 .search {
   flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 8px;
-  height: 32px;
-  padding: 0 12px;
-  border-radius: 16px;
-  background: var(--white);
-  box-shadow: var(--inner-shadow);
-  color: var(--primary);
+  height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 22px;
+  background: var(--surface-2);
+  color: var(--muted);
 }
-.search svg { width: 14px; height: 14px; stroke-width: 3; }
+.search:focus-within { border-color: var(--primary); }
+.search svg { width: 16px; height: 16px; }
 .search input {
   flex: 1;
   min-width: 0;
   border: 0;
   outline: 0;
   background: transparent;
-  color: var(--dark);
+  color: var(--text);
 }
-.search input::placeholder { color: var(--medium); }
+.search input::placeholder { color: var(--muted); opacity: 1; }
 
+/* Le bouton de tri : son texte (# ou A) est précédé d'un libellé. */
 .round-button {
   flex: none;
-  width: 32px;
-  height: 32px;
-  border: 0;
-  border-radius: 16px;
-  background: var(--white);
-  box-shadow: var(--inner-shadow);
-  color: var(--primary);
+  height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 22px;
+  background: var(--surface-2);
+  color: var(--text);
   font-size: 14px;
   font-weight: 700;
 }
+.round-button::before { content: "Tri : "; font-weight: 400; color: var(--muted); }
+.round-button:hover { border-color: var(--accent); }
 
 .icon-button {
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  flex: none;
+  width: 44px;
+  height: 44px;
   padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--white);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 22px;
+  background: var(--surface-2);
+  color: var(--text);
 }
+.icon-button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
 .icon-button-small svg { width: 16px; height: 16px; stroke-width: 3; }
-.icon-button:disabled { opacity: 0.3; cursor: default; }
+.icon-button:disabled { opacity: 0.35; cursor: default; }
 
-/* Step 2 bonus: type filters. */
-.type-filters { display: flex; flex-wrap: wrap; gap: 4px; }
+/* Bonus de l'étape 2 : filtres par type. */
+.type-filters { display: flex; flex-wrap: wrap; gap: 8px; }
 .type-filters button {
-  padding: 2px 10px;
-  border: 2px solid var(--white);
-  border-radius: 10px;
-  background: var(--type);
-  color: var(--white);
-  font-size: 10px;
+  min-height: 32px;
+  padding: 4px 12px;
+  border: 1.5px solid var(--type);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--type) 22%, var(--surface));
+  color: color-mix(in srgb, var(--type) 40%, white);
+  font-size: 12px;
   font-weight: 700;
-  opacity: 0.55;
+  opacity: 0.6;
 }
 .type-filters button[aria-pressed="true"] { opacity: 1; }
 
-/* ---------- List ---------- */
-.status { margin: 0 0 12px; text-align: center; color: var(--medium); }
+/* ---------- Liste ---------- */
+.status { margin: 0 0 16px; color: var(--muted); }
 .status:empty { display: none; }
-.status-error { color: var(--primary); font-weight: 700; }
+.status-error { color: var(--danger); font-weight: 700; }
 
-/* Step 1 preview: the clean Pokémon n° 7, until step 2 shows the cards. */
-.data-preview { display: grid; gap: 8px; }
+/* Aperçu de l'étape 1 (visible tant que les cartes ne s'affichent pas). */
+.data-preview { display: grid; gap: 12px; }
 .data-preview[hidden] { display: none; }
 .data-preview-banner {
   margin: 0;
-  padding: 8px 12px;
+  padding: 12px 16px;
   border-radius: var(--radius);
   background: var(--primary);
-  color: var(--white);
+  color: var(--on-primary);
   font-weight: 700;
-  text-align: center;
 }
-.data-preview-text { margin: 0; color: var(--medium); font-size: 12px; text-align: center; }
-.data-preview-text code { font-size: 11px; }
+.data-preview-text { margin: 0; color: var(--muted); }
 .data-preview-code {
   margin: 0;
-  padding: 12px;
+  padding: 16px;
   border-radius: var(--radius);
-  background: var(--white);
-  box-shadow: var(--inner-shadow);
-  color: var(--dark);
-  font: 11px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: var(--surface-2);
+  color: var(--text);
+  font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -250,218 +273,325 @@ svg {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  gap: 12px;
 }
 
 .card {
   position: relative;
   width: 100%;
-  height: 108px;
+  height: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  padding: 0;
-  border: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 32px 8px 12px;
+  border: 1.5px solid var(--border);
   border-radius: var(--radius);
-  background: var(--white);
-  box-shadow: var(--shadow);
-  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(169, 139, 255, 0.18), transparent 65%),
+    var(--surface-2);
   text-align: center;
 }
-.card:hover { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
+.card:hover { border-color: var(--accent); box-shadow: 0 8px 24px rgba(169, 139, 255, 0.25); }
 
 .card-number {
   position: absolute;
-  top: 4px;
-  right: 8px;
-  font-size: 8px;
-  line-height: 12px;
-  color: var(--medium);
+  top: 8px;
+  left: 12px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--muted);
 }
 
-.card-image {
+.card-image { width: 96px; height: 96px; object-fit: contain; }
+
+.card-name { font-size: 14px; line-height: 20px; font-weight: 700; overflow-wrap: anywhere; }
+
+/* Étape 3 : la carte d'un Pokémon de l'équipe. Contour or et étiquette, pas la couleur seule. */
+.card-in-team { border-color: var(--primary); }
+.card-in-team::after {
+  content: "Équipe";
   position: absolute;
-  left: 50%;
-  top: 10px;
-  width: 72px;
-  height: 72px;
-  transform: translateX(-50%);
+  top: 8px;
+  right: 8px;
+  padding: 0 8px;
+  border-radius: 8px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
 }
 
-.card-name {
-  display: block;
-  padding: 22px 4px 4px;
-  border-radius: 7px 7px var(--radius) var(--radius);
-  background: var(--background);
-  font-size: 10px;
+/* ---------- Fiche ---------- */
+/* La couleur du type éclaire le fond, sans jamais passer sous le texte. */
+.view-detail {
+  position: relative;
+  border-radius: var(--radius-lg);
+  background: radial-gradient(circle closest-side at 50% 200px, color-mix(in srgb, var(--type) 55%, transparent), transparent);
 }
-
-/* Step 3: a card whose Pokémon is in the team. */
-.card-in-team .card-name { background: var(--primary); color: var(--white); font-weight: 700; }
-
-/* ---------- Detail ---------- */
-.view-detail { position: relative; overflow: hidden; background: var(--type); }
 
 .detail-watermark {
   position: absolute;
-  right: 8px;
-  top: 8px;
-  width: 208px;
-  height: 208px;
-  stroke: rgba(255, 255, 255, 0.12);
-  stroke-width: 1.4;
+  left: 50%;
+  top: 64px;
+  width: 240px;
+  height: 240px;
+  transform: translateX(-50%);
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 1.2;
+  pointer-events: none;
 }
 
 .detail-header {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 20px 20px 0;
-  color: var(--white);
+  gap: 12px;
 }
-.detail-name { margin: 0; flex: 1; font-size: 24px; line-height: 32px; font-weight: 700; }
-.detail-number { font-weight: 700; }
+.detail-name {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-title);
+  font-size: 28px;
+  line-height: 32px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+}
+.detail-number { font-size: 16px; line-height: 24px; font-weight: 700; color: var(--primary); }
 
 .detail-hero {
   position: relative;
-  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 176px;
-  padding: 8px 20px 0;
+  gap: 8px;
 }
-.detail-image { width: 200px; height: 200px; margin-bottom: -56px; }
+.detail-image {
+  width: min(240px, 60vw);
+  height: min(240px, 60vw);
+  object-fit: contain;
+  filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.5));
+}
 
-.detail-body { display: flex; flex-direction: column; gap: 14px; padding: 60px 20px 16px; }
+.detail-body { position: relative; display: flex; flex-direction: column; gap: 16px; }
 
-.types { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; gap: 16px; }
+.types { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 
+/* Pastille de type : fond teinté sombre, texte teinté clair (contraste suffisant pour les 18 types). */
 .type-pill {
   display: inline-block;
-  padding: 2px 10px;
-  border-radius: 10px;
-  background: var(--type);
-  color: var(--white);
-  font-size: 10px;
+  padding: 4px 12px;
+  border: 1px solid var(--type);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--type) 22%, var(--surface));
+  color: color-mix(in srgb, var(--type) 40%, white);
+  font-size: 12px;
   line-height: 16px;
   font-weight: 700;
 }
 
 .detail-title {
-  margin: 0;
-  text-align: center;
-  font-size: 14px;
-  line-height: 16px;
+  margin: 8px 0 0;
+  font-size: 16px;
+  line-height: 24px;
   font-weight: 700;
-  color: var(--type);
-  filter: brightness(0.85);
+  color: var(--primary);
 }
 
-.facts { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.facts-item { padding: 0 4px; text-align: center; }
-.facts-item + .facts-item { border-left: 1px solid var(--light); }
-.facts dd { margin: 0; font-size: 10px; line-height: 16px; }
-/* Abilities: one per line, separated by \n in textContent. */
+.facts { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+/* Dans le HTML, la valeur précède son libellé : on affiche le libellé au-dessus. */
+.facts-item {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 12px;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+.facts dt { font-size: 12px; line-height: 16px; color: var(--muted); }
+.facts dd { margin: 0; font-size: 14px; line-height: 20px; font-weight: 700; overflow-wrap: anywhere; }
+/* Les capacités : une par ligne, séparées par \n dans textContent. */
 #detail-abilities { white-space: pre-line; }
-.facts dt { margin-top: 6px; font-size: 8px; line-height: 12px; color: var(--medium); }
 
-.detail-description { margin: 0; font-size: 10px; line-height: 16px; }
+.detail-description { margin: 0; max-width: 70ch; font-size: 14px; line-height: 22px; }
 
-.stats { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
-.stat { display: grid; grid-template-columns: 60px 28px 1fr; align-items: center; gap: 8px; font-size: 10px; }
-.stat-label { white-space: nowrap; padding-right: 8px; border-right: 1px solid var(--light); text-align: right; font-weight: 700; color: var(--type); }
-.stat-bar { height: 4px; border-radius: 4px; background: var(--light); overflow: hidden; }
-/* Bar width is set in JavaScript: fill.style.width = "40%". */
-.stat-fill { display: block; height: 100%; width: 0; border-radius: 4px; background: var(--type); }
+.stats { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.stat { display: grid; grid-template-columns: 72px 32px 1fr; align-items: center; gap: 8px; font-size: 12px; line-height: 16px; }
+.stat-label { white-space: nowrap; color: var(--muted); font-weight: 700; }
+.stat-value { font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-bar { height: 8px; border-radius: 4px; background: var(--bg); overflow: hidden; }
+/* La largeur de la barre est posée en JavaScript : fill.style.width = "40%". */
+.stat-fill { display: block; height: 100%; width: 0; border-radius: 4px; background: color-mix(in srgb, var(--type) 75%, white); }
 
-.detail-actions { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
+.detail-actions { margin-top: auto; padding-top: 8px; display: flex; flex-direction: column; gap: 8px; }
 
-/* ---------- Buttons and messages ---------- */
+/* ---------- Boutons et messages ---------- */
+/* Bouton plein or : l'action principale de l'écran. */
 .button {
-  height: 44px;
-  border: 0;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 1.5px solid var(--primary);
   border-radius: var(--radius);
   background: var(--primary);
-  color: var(--white);
-  font-size: 14px;
+  color: var(--on-primary);
+  font-size: 16px;
   font-weight: 700;
 }
-.button-outline { border: 2px solid var(--primary); background: var(--white); color: var(--primary); }
-.button:disabled { background: var(--light); color: var(--medium); cursor: not-allowed; }
+.button:hover:not(:disabled) { filter: brightness(1.1); }
+.button-outline { background: transparent; color: var(--primary); }
+.button:disabled { border-color: var(--border); background: var(--surface-2); color: var(--muted); cursor: not-allowed; }
 
 .toast {
   margin: 0;
-  padding: 8px 12px;
-  border-radius: var(--radius);
-  background: var(--dark);
-  color: var(--white);
-  font-size: 10px;
+  padding: 12px 16px;
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 20px;
 }
 
-/* ---------- My team ---------- */
-.topbar-team { flex-direction: row; align-items: center; gap: 8px; }
-.team { display: flex; flex-direction: column; gap: 12px; padding-top: 16px; }
+/* ---------- Mon équipe ---------- */
+.topbar-team { flex-direction: row; align-items: center; gap: 12px; }
+.team { display: flex; flex-direction: column; gap: 24px; }
 
-.slots { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.slots { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 
 .slot {
-  height: 76px;
+  min-height: 88px;
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px;
+  gap: 12px;
+  padding: 12px;
+  border: 1.5px solid var(--border);
   border-radius: var(--radius);
-  background: var(--white);
-  box-shadow: var(--shadow);
+  background: var(--surface-2);
 }
-.slot-image { width: 40px; height: 40px; }
-.slot-text { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
-.slot-number { font-size: 8px; line-height: 12px; color: var(--medium); }
-.slot-name { max-width: 100%; font-size: 10px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.slot-type { margin-top: 2px; padding: 0 8px; font-size: 8px; line-height: 14px; }
+.slot-image { width: 64px; height: 64px; object-fit: contain; }
+.slot-text { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.slot-number { font-size: 12px; line-height: 16px; color: var(--muted); }
+.slot-name { max-width: 100%; font-size: 14px; line-height: 20px; font-weight: 700; overflow-wrap: anywhere; }
+.slot-type { padding: 0 8px; }
 .slot-remove {
-  align-self: flex-start;
-  width: 24px;
-  height: 24px;
-  border: 0;
-  border-radius: 12px;
-  background: var(--background);
-  font-size: 14px;
-  line-height: 24px;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 22px;
+  background: transparent;
+  color: var(--text);
+  font-size: 20px;
+  line-height: 1;
 }
+.slot-remove:hover { border-color: var(--danger); color: var(--danger); }
 
-/* Empty slot: <li class="slot slot-empty">Emplacement libre</li>. */
+/* Emplacement libre : <li class="slot slot-empty">Emplacement libre</li>. */
 .slot-empty {
   justify-content: center;
-  box-shadow: none;
-  border: 1.5px dashed var(--light);
-  font-size: 10px;
-  color: var(--medium);
+  border-style: dashed;
+  border-color: var(--border-strong);
+  background: transparent;
+  color: var(--muted);
 }
 
-.summary { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: var(--radius); background: var(--background); }
-.summary-title { margin: 0; font-weight: 700; color: var(--primary); }
-.summary-empty { margin: 0; font-size: 10px; color: var(--medium); }
-.summary-types { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 6px; padding: 0; list-style: none; }
-.summary-types .type-pill { padding: 0 8px; font-size: 8px; line-height: 14px; }
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+.summary-title { margin: 0; font-size: 16px; line-height: 24px; font-weight: 700; color: var(--primary); }
+.summary-empty { margin: 0; color: var(--muted); }
+.summary-empty strong { color: var(--text); font-size: 16px; }
+.summary-types { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
 
-.team-form { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
-.team-form label { font-size: 10px; font-weight: 700; }
-.team-form input { height: 36px; padding: 0 12px; border: 1px solid var(--light); border-radius: var(--radius); }
+.team-form { display: flex; flex-direction: column; gap: 8px; }
+.team-form label { font-size: 14px; font-weight: 700; }
+.team-form input {
+  height: 48px;
+  padding: 0 16px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--text);
+}
+.team-form input::placeholder { color: var(--muted); opacity: 1; }
+.team-form input:focus { border-color: var(--primary); }
+.team-form .button { margin-top: 8px; }
 
-/* ---------- Larger screens ---------- */
+/* ---------- Tablette ---------- */
 @media (min-width: 600px) {
-  .view { padding: 8px; }
-  .detail-body { padding-left: 48px; padding-right: 48px; }
+  .app { padding: 24px; }
+  .panel { padding: 24px; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(152px, 1fr)); gap: 16px; }
+  .slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .detail-image { width: 280px; height: 280px; }
 }
 
-/* ---------- Animations (provided) ----------
-   Small, quick movements so that each change on screen is easy to follow.
-   Pure CSS: your JavaScript has nothing to do. Turned off for people who
-   ask their system to reduce motion. */
+/* ---------- Ordinateur : disposition paysage ---------- */
+@media (min-width: 1024px) {
+  .app { padding: 32px 48px; }
+
+  /* Liste : la recherche et le tri restent à gauche, les cartes occupent la largeur. */
+  .view-list { flex-direction: row; align-items: flex-start; gap: 32px; }
+  .view-list .topbar {
+    position: sticky;
+    top: 32px;
+    flex: none;
+    width: 288px;
+    gap: 24px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+  .view-list .topbar-row:first-child { flex-direction: column; align-items: stretch; gap: 24px; }
+  .view-list .chip { justify-content: center; }
+  .topbar-row-tools { flex-wrap: wrap; }
+  .topbar-row-tools .search { flex-basis: 100%; }
+  .topbar-row-tools .round-button { flex: 1; }
+  .brand-name { font-size: 32px; line-height: 40px; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); }
+  .card-image { width: 112px; height: 112px; }
+
+  /* Fiche : l'illustration à gauche, les informations à droite. */
+  .view-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-rows: auto 1fr;
+    gap: 24px 48px;
+    background: radial-gradient(circle closest-side at 22% 55%, color-mix(in srgb, var(--type) 55%, transparent), transparent);
+  }
+  .detail-header { grid-column: 1 / -1; }
+  .detail-name { font-size: 40px; line-height: 48px; }
+  .detail-number { font-size: 24px; line-height: 28px; }
+  .detail-hero { align-self: center; min-height: 480px; }
+  .detail-image { width: min(400px, 30vw); height: min(400px, 30vw); }
+  .detail-watermark { left: 22%; top: 50%; width: 400px; height: 400px; transform: translate(-50%, -50%); }
+  .detail-body { padding: 32px; gap: 16px; }
+
+  /* Équipe : les emplacements à gauche, le résumé et le formulaire à droite. */
+  .team {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(288px, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: 24px 32px;
+    align-items: start;
+  }
+  .slots { grid-row: 1 / -1; }
+}
+
+/* ---------- Animations ----------
+   Coupées pour les personnes qui demandent à leur système de réduire les animations. */
 :root {
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-fast: 160ms;
@@ -469,7 +599,7 @@ svg {
 }
 
 @keyframes fade-up {
-  from { opacity: 0; transform: translateY(6px); }
+  from { opacity: 0; transform: translateY(8px); }
 }
 @keyframes fade-in {
   from { opacity: 0; }
@@ -481,12 +611,10 @@ svg {
   from { transform: scaleX(0); }
 }
 @keyframes float {
-  50% { transform: translateY(-4px); }
+  50% { transform: translateY(-8px); }
 }
 
-/* Changing view (list, detail, team): showView() in js/main.js asks the
-   browser for a view transition; the new view opens like a card zooming in,
-   and closes the other way. The direction comes from data-direction on <html>. */
+/* Changement de vue : showView() dans js/main.js demande une transition au navigateur. */
 ::view-transition-old(root),
 ::view-transition-new(root) { animation-duration: 300ms; animation-timing-function: var(--ease-out); }
 html[data-direction="forward"]::view-transition-old(root) { animation-name: view-leave-back; }
@@ -498,8 +626,7 @@ html[data-direction="back"]::view-transition-new(root) { animation-name: view-en
 @keyframes view-leave-front { to { opacity: 0; transform: translateY(24px) scale(0.97); } }
 @keyframes view-enter-back  { from { opacity: 0; transform: scale(0.98); } }
 
-/* Cards of the list: on first load only (class added by js/main.js), they
-   arrive one after the other. A search or a sort shows the result at once. */
+/* Au premier affichage seulement (classe posée par js/main.js), les cartes arrivent l'une après l'autre. */
 .grid-enter > li { animation: fade-up var(--dur-medium) var(--ease-out) both; }
 .grid-enter > li:nth-child(2)  { animation-delay: 20ms; }
 .grid-enter > li:nth-child(3)  { animation-delay: 40ms; }
@@ -513,16 +640,14 @@ html[data-direction="back"]::view-transition-new(root) { animation-name: view-en
 .grid-enter > li:nth-child(11) { animation-delay: 200ms; }
 .grid-enter > li:nth-child(n + 12) { animation-delay: 220ms; }
 
-/* A card lifts under the mouse, and sinks a little when clicked. */
-.card { transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out); }
-.card:hover { transform: translateY(-2px); }
+/* Une carte se soulève sous la souris et s'enfonce un peu au clic. */
+.card { transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), border-color var(--dur-fast); }
+.card:hover { transform: translateY(-4px); }
 .card:active { transform: translateY(0) scale(0.98); }
 .card .card-image { transition: transform var(--dur-medium) var(--ease-out); }
-.card:hover .card-image { transform: translateX(-50%) scale(1.08); }
-.card-name { transition: background-color var(--dur-medium), color var(--medium); }
+.card:hover .card-image { transform: scale(1.08); }
 
-/* Detail: the Pokémon floats gently, the stat bars fill up. */
-.view-detail { transition: background-color var(--dur-medium) var(--ease-out); }
+/* Fiche : le Pokémon flotte doucement, les barres se remplissent. */
 .view-detail:not([hidden]) .detail-image { animation: float 3s ease-in-out 400ms infinite; }
 .types > li { animation: pop var(--dur-medium) var(--ease-out) both; }
 .stat-fill { transform-origin: left; animation: grow-x 600ms var(--ease-out) both; }
@@ -532,27 +657,21 @@ html[data-direction="back"]::view-transition-new(root) { animation-name: view-en
 .stat:nth-child(5) .stat-fill { animation-delay: 160ms; }
 .stat:nth-child(6) .stat-fill { animation-delay: 200ms; }
 
-/* Buttons and chips answer to the click. */
+/* Les boutons répondent au clic. */
 .button, .chip, .round-button, .icon-button, .type-filters button, .slot-remove {
-  transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast), background-color var(--dur-fast), color var(--dur-fast);
+  transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast), background-color var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
 }
-.button:not(:disabled):active, .chip:active, .round-button:active, .type-filters button:active, .slot-remove:active { transform: scale(0.95); }
-.icon-button:not(:disabled):active { transform: scale(0.88); }
-.icon-button:not(:disabled):hover { transform: scale(1.1); }
+.button:not(:disabled):active, .chip:active, .round-button:active, .type-filters button:active, .slot-remove:active { transform: scale(0.96); }
+.icon-button:not(:disabled):active { transform: scale(0.9); }
 
-/* Messages slide in. */
+/* Les messages apparaissent en douceur. */
 .toast:not([hidden]) { animation: fade-up var(--dur-medium) var(--ease-out); }
 .status:not(:empty) { animation: fade-in var(--dur-medium); }
 .status-error { animation: pop var(--dur-medium) var(--ease-out); }
 
-/* Team: a Pokémon lands in its slot. */
+/* Équipe : un Pokémon se pose dans son emplacement. */
 .slot:not(.slot-empty) { animation: pop var(--dur-medium) var(--ease-out) both; }
 .summary-types .type-pill { animation: pop var(--dur-medium) var(--ease-out) both; }
-
-/* Tuesday pages: the saved teams arrive in turn. */
-.saved-team { animation: fade-up var(--dur-medium) var(--ease-out) both; }
-.saved-team:nth-child(2) { animation-delay: 40ms; }
-.saved-team:nth-child(n + 3) { animation-delay: 80ms; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
