@@ -1,5 +1,20 @@
 # Pokédex
 
+> **Projet d'école.** Ce dépôt est un travail réalisé dans le cadre de ma reprise d'études, à la demande du formateur. Il part du projet de départ fourni : [mickaellambert-training/pokedex](https://github.com/mickaellambert-training/pokedex). Le design, les tests et la structure sont fournis ; j'ai écrit le JavaScript du dossier `js/` (`data.js`, `pokedex.js`, `team.js`).
+
+## Organisation des branches (Gitflow)
+
+- `main` : la version stable.
+- `develop` : la branche d'intégration, où arrivent les fonctionnalités terminées.
+- `feature/*` : une branche par fonctionnalité, fusionnée dans `develop` :
+  - `feature/step-1-data` : charger et transformer les données ;
+  - `feature/step-2-display` : la liste, la recherche, le tri et la fiche ;
+  - `feature/step-3-team` : l'équipe.
+
+Les messages de commit suivent la convention Conventional Commits.
+
+## Le sujet (énoncé du formateur)
+
 Le projet fil rouge des trois jours : un Pokédex des 151 premiers Pokémon, avec une équipe à composer.
 
 - **Lundi (JavaScript)** : récupérer les données, afficher la liste et la fiche, composer l'équipe.
