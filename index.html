@@ -4,10 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pokédex</title>
-  <meta name="theme-color" content="#120b1f">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <!-- Scripts run in order, after the HTML is parsed (defer). -->
   <script src="js/data.js" defer></script>
@@ -47,12 +46,6 @@
         <!-- Status messages: loading, network error, no result. -->
         <p id="list-status" class="status" role="status">Chargement des Pokémon…</p>
         <ul id="pokemon-list" class="grid"></ul>
-        <!-- Step 1 done, step 2 not yet: main.js shows here what your code produced. -->
-        <section id="data-preview" class="data-preview" aria-labelledby="data-preview-title" hidden>
-          <p id="data-preview-title" class="data-preview-banner"></p>
-          <p class="data-preview-text">Voici le Pokémon n° 7, tel que ton code le produit. Leur affichage en cartes, c'est l'étape 2, dans <code>js/pokedex.js</code>.</p>
-          <pre class="data-preview-code"><code id="data-preview-json"></code></pre>
-        </section>
       </main>
     </section>
 
@@ -118,12 +111,13 @@
           </div>
         </section>
 
-        <!-- This form will be handled by PHP on Tuesday. -->
-        <form id="team-form" class="team-form" method="post">
+        <!-- A classic form: PHP handles it (step 7, save-team.php). -->
+        <form id="team-form" class="team-form" method="post" action="save-team.php">
           <label for="team-name">Nom de l'équipe</label>
-          <input id="team-name" name="name" type="text" placeholder="Ex. : Les invincibles" maxlength="40">
+          <input id="team-name" name="name" type="text" placeholder="Ex. : Les invincibles" maxlength="40" required>
           <button type="submit" class="button" disabled>Enregistrer l'équipe</button>
         </form>
+        <p class="team-saved-link"><a href="my-teams.php">Voir mes équipes enregistrées</a></p>
       </main>
     </section>
 
