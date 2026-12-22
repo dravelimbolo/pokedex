@@ -6,6 +6,7 @@ require __DIR__ . '/src/db.php';
 
 $pageTitle = 'Mes équipes';
 
+// Une ligne par membre : les trois tables reliées par leurs clés.
 $sql = 'SELECT t.id, t.name, t.created_at, p.id AS pokemon_id, p.name AS pokemon_name
         FROM team t
         JOIN team_member m ON m.team_id = t.id
