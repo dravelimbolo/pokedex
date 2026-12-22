@@ -74,6 +74,16 @@ api/db-info.php      où tournent la base et le serveur web (tests des étapes 8
 ```
 
 
+## L'image sur Docker Hub
+
+L'image de l'application est publiée : [honorable95/pokedex](https://hub.docker.com/r/honorable95/pokedex), tag `1.0`.
+
+```bash
+docker pull honorable95/pokedex:1.0
+```
+
+Elle a besoin d'une base MariaDB : `docker compose up -d` lance les deux ensemble.
+
 ## Crédits
 
 - Design adapté du [Pokédex de Ricardo Schiniegoski](https://www.figma.com/community/file/979132880663340794), sous licence CC BY 4.0.
